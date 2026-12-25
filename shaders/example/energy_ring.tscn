@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bn3fu0p3bmfd4"]
+
+[ext_resource type="Shader" uid="uid://y2p26vb5vnxk" path="res://energy_ring.gdshader" id="1_shader"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_warp"]
+noise_type = 0
+seed = 11
+frequency = 0.035
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_warp"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_warp")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_detail"]
+seed = 42
+frequency = 0.06
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_detail"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_detail")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
+shader = ExtResource("1_shader")
+shader_parameter/noise = SubResource("NoiseTexture2D_warp")
+shader_parameter/noise2 = SubResource("NoiseTexture2D_detail")
+shader_parameter/angular_repeats = 2.0
+shader_parameter/arc_color = Color(0.4, 0.85, 1, 1)
+shader_parameter/glow_color = Color(0.15, 0.45, 1, 1)
+shader_parameter/arc_brightness = 1.0
+shader_parameter/glow_brightness = 2.5
+shader_parameter/tint_with_node_color = 0.0
+shader_parameter/ring_radius = 0.25
+shader_parameter/ring_thickness = 0.01
+shader_parameter/min_distance = 0.005
+shader_parameter/glow_width = 0.5
+shader_parameter/arc_count = 5
+shader_parameter/warp_base = 0.1
+shader_parameter/warp_step = 0.07
+shader_parameter/fade_threshold = 0.1
+shader_parameter/fade_step = 0.05
+shader_parameter/time_scale = 1.0
+shader_parameter/warp_speed = 0.35
+shader_parameter/fade_speed = 0.2
+shader_parameter/detail_speed = 1.0
+
+[node name="EnergyRingTest" type="Node2D" unique_id=782721484]
+
+[node name="Background" type="ColorRect" parent="." unique_id=911835739]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.03, 0.04, 0.07, 1)
+
+[node name="EnergyRing" type="ColorRect" parent="." unique_id=1963880554]
+material = SubResource("ShaderMaterial_ring")
+offset_left = 320.0
+offset_top = 68.0
+offset_right = 832.0
+offset_bottom = 580.0
