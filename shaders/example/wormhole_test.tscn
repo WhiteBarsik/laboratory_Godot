@@ -1,41 +1,41 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://demfvqk02ks1m"]
 
-[ext_resource type="Shader" path="res://black_hole.gdshader" id="1_wormhole"]
+[ext_resource type="Shader" uid="uid://nmryr1g6v1o8" path="res://black_hole.gdshader" id="1_wormhole"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wormhole"]
 shader = ExtResource("1_wormhole")
-shader_parameter/radius = 0.485
-shader_parameter/black_core = 0.19
-shader_parameter/inner_ring = 0.27
-shader_parameter/edge_softness = 0.025
-shader_parameter/rotation_speed = 0.22
-shader_parameter/turbulence_speed = 0.32
-shader_parameter/swirl_strength = 4.2
-shader_parameter/turbulence_scale = 9.0
-shader_parameter/turbulence_amount = 0.62
+shader_parameter/radius = 0.5
+shader_parameter/black_core = 0.12700000440255999
+shader_parameter/inner_ring = 0.39800001727506
+shader_parameter/edge_softness = 0.066000003135
+shader_parameter/rotation_speed = 0.5380002630550003
+shader_parameter/turbulence_speed = 1.38400006574
+shader_parameter/swirl_strength = 4.626000219735
+shader_parameter/turbulence_scale = 23.50000106875
+shader_parameter/turbulence_amount = 0.2050000097375
 shader_parameter/center_color = Color(0.001, 0.005, 0.012, 1)
 shader_parameter/deep_blue = Color(0.005, 0.055, 0.12, 1)
-shader_parameter/blue = Color(0, 0.28, 0.58, 1)
-shader_parameter/bright_blue = Color(0.05, 0.72, 1, 1)
-shader_parameter/cyan = Color(0.25, 0.94, 1, 1)
-shader_parameter/glow_strength = 1.65
-shader_parameter/cloud_brightness = 1.15
-shader_parameter/star_density = 0.12
-shader_parameter/star_brightness = 1.6
-shader_parameter/pulse_strength = 0.055
+shader_parameter/blue = Color(0, 0.2784314, 0, 1)
+shader_parameter/bright_blue = Color(0.050980393, 0.72156864, 0, 1)
+shader_parameter/cyan = Color(0.2509804, 0.9411765, 0, 1)
+shader_parameter/glow_strength = 0.0
+shader_parameter/cloud_brightness = 3.0
+shader_parameter/star_density = 0.6090000289275
+shader_parameter/star_brightness = 0.90400004294
+shader_parameter/pulse_strength = 0.0
 shader_parameter/pulse_speed = 1.15
 shader_parameter/activity = 0.0
 
-[node name="WormholeTest" type="Node2D"]
+[node name="WormholeTest" type="Node2D" unique_id=766191737]
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1099924499]
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.015, 0.02, 0.035, 1)
 
-[node name="Wormhole" type="ColorRect" parent="."]
+[node name="Wormhole" type="ColorRect" parent="." unique_id=1906050572]
 material = SubResource("ShaderMaterial_wormhole")
 offset_left = 320.0
 offset_top = 68.0
-offset_right = 832.0
-offset_bottom = 580.0
+offset_right = 497.0
+offset_bottom = 229.0

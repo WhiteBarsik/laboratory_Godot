@@ -38,16 +38,16 @@ shader_parameter/tint_with_node_color = 0.0
 shader_parameter/ring_radius = 0.25
 shader_parameter/ring_thickness = 0.01
 shader_parameter/min_distance = 0.005
-shader_parameter/glow_width = 0.5
+shader_parameter/glow_width = 0.4299999922513
 shader_parameter/arc_count = 5
-shader_parameter/warp_base = 0.1
-shader_parameter/warp_step = 0.07
+shader_parameter/warp_base = 0.31999999284736
+shader_parameter/warp_step = 0.02999999932944
 shader_parameter/fade_threshold = 0.1
 shader_parameter/fade_step = 0.05
-shader_parameter/time_scale = 1.0
-shader_parameter/warp_speed = 0.35
+shader_parameter/time_scale = 0.4500000812115399
+shader_parameter/warp_speed = 0.1999999955296
 shader_parameter/fade_speed = 0.2
-shader_parameter/detail_speed = 1.0
+shader_parameter/detail_speed = 0.03999999910592
 
 [node name="EnergyRingTest" type="Node2D" unique_id=782721484]
 

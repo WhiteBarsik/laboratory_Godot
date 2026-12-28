@@ -21,7 +21,7 @@ uniform float spark_amount : hint_range(0.0, 1.0) = 0.55;
 uniform float appear : hint_range(0.0, 1.0) = 1.0;
 
 const float NP = 6.0; // noise cells around the circle
-const float NQ = 2.0; // noise period along the flow (keeps TIME small)
+const float NQ = 2.0; // noise period along the flow
 
 float hash(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -29,15 +29,19 @@ float hash(vec2 p) {
 	return fract(p.x * p.y);
 }
 
-// value noise that tiles every `per` cells (so it wraps around the circle with no seam)
+// value noise that tiles every `per` cells (wraps seamlessly in both directions)
 float pnoise(vec2 p, vec2 per) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
 	vec2 u = f * f * (3.0 - 2.0 * f);
-	float a = hash(mod(i, per));
-	float b = hash(mod(i + vec2(1.0, 0.0), per));
-	float c = hash(mod(i + vec2(0.0, 1.0), per));
-	float d = hash(mod(i + vec2(1.0, 1.0), per));
+	vec2 i0 = mod(i, per);
+	vec2 i1 = mod(i + vec2(1.0, 0.0), per);
+	vec2 i2 = mod(i + vec2(0.0, 1.0), per);
+	vec2 i3 = mod(i + vec2(1.0, 1.0), per);
+	float a = hash(i0);
+	float b = hash(i1);
+	float c = hash(i2);
+	float d = hash(i3);
 	return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 
@@ -61,8 +65,9 @@ void fragment() {
 	float R = max(radius * mix(0.15, 1.0, open), 1e-4);
 	float r = length(p) / R; // 1.0 = rim
 	float ang = atan(p.y, p.x) / TAU; // -0.5 .. 0.5
-	// log-polar flow: moving `sv` makes everything spiral into the centre
-	float t = mod(TIME * flow_speed, NQ);
+
+	// Непрерывный поток без mod(TIME * flow_speed, NQ) — twist и arms могут быть любыми
+	float t = TIME * flow_speed;
 	float sv = log(max(r, 1e-3)) + t;
 	float q = ang + twist * sv + (1.0 - open) * 0.6;
 
@@ -77,8 +82,9 @@ void fragment() {
 	vec2 sc = vec2(q * 24.0, sv * 4.0);
 	vec2 cell = floor(sc);
 	vec2 f = fract(sc);
-	float h = hash(mod(cell, vec2(24.0, NQ * 4.0)) + 7.0);
-	vec2 jit = vec2(hash(mod(cell, vec2(24.0, NQ * 4.0)) + 1.7), hash(mod(cell, vec2(24.0, NQ * 4.0)) + 4.3));
+	vec2 wcell = mod(cell, vec2(24.0, NQ * 4.0));
+	float h = hash(wcell + 7.0);
+	vec2 jit = vec2(hash(wcell + 1.7), hash(wcell + 4.3));
 	jit = 0.25 + 0.5 * jit;
 	vec2 dd = (f - jit) * vec2(TAU / 24.0, 0.25);
 	dd.y /= 3.0; // streak along the flow

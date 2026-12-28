@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://bn7akhmily6fl"]
 
-[ext_resource type="Shader" path="res://electric_light_ring.gdshader" id="1_ring"]
+[ext_resource type="Shader" uid="uid://cwhygo7500wu0" path="res://electric_light_ring.gdshader" id="1_ring"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_noise1"]
 noise_type = 3
@@ -11,8 +11,8 @@ fractal_octaves = 3
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_noise1"]
 width = 256
 height = 256
-seamless = true
 noise = SubResource("FastNoiseLite_noise1")
+seamless = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_noise2"]
 noise_type = 0
@@ -23,25 +23,25 @@ fractal_octaves = 4
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_noise2"]
 width = 256
 height = 256
-seamless = true
 noise = SubResource("FastNoiseLite_noise2")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ring"]
 shader = ExtResource("1_ring")
 shader_parameter/noise = SubResource("NoiseTexture2D_noise1")
 shader_parameter/noise2 = SubResource("NoiseTexture2D_noise2")
 shader_parameter/tint_color = Color(0.3, 0.7, 1, 1)
-shader_parameter/brightness = 2.5
-shader_parameter/time_scale = 1.0
+shader_parameter/brightness = 3.7770001794075
+shader_parameter/time_scale = 1.7340000823650001
 
-[node name="EnergyRingTest" type="Node2D"]
+[node name="EnergyRingTest" type="Node2D" unique_id=1677107533]
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=361805167]
 offset_right = 1152.0
 offset_bottom = 648.0
 color = Color(0.015, 0.02, 0.035, 1)
 
-[node name="EnergyRing" type="ColorRect" parent="."]
+[node name="EnergyRing" type="ColorRect" parent="." unique_id=517934764]
 material = SubResource("ShaderMaterial_ring")
 offset_left = 320.0
 offset_top = 68.0
