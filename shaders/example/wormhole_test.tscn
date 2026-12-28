@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://black_hole.gdshader" id="1_wormhole"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wormhole"]
+shader = ExtResource("1_wormhole")
+shader_parameter/radius = 0.485
+shader_parameter/black_core = 0.19
+shader_parameter/inner_ring = 0.27
+shader_parameter/edge_softness = 0.025
+shader_parameter/rotation_speed = 0.22
+shader_parameter/turbulence_speed = 0.32
+shader_parameter/swirl_strength = 4.2
+shader_parameter/turbulence_scale = 9.0
+shader_parameter/turbulence_amount = 0.62
+shader_parameter/center_color = Color(0.001, 0.005, 0.012, 1)
+shader_parameter/deep_blue = Color(0.005, 0.055, 0.12, 1)
+shader_parameter/blue = Color(0, 0.28, 0.58, 1)
+shader_parameter/bright_blue = Color(0.05, 0.72, 1, 1)
+shader_parameter/cyan = Color(0.25, 0.94, 1, 1)
+shader_parameter/glow_strength = 1.65
+shader_parameter/cloud_brightness = 1.15
+shader_parameter/star_density = 0.12
+shader_parameter/star_brightness = 1.6
+shader_parameter/pulse_strength = 0.055
+shader_parameter/pulse_speed = 1.15
+shader_parameter/activity = 0.0
+
+[node name="WormholeTest" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.015, 0.02, 0.035, 1)
+
+[node name="Wormhole" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_wormhole")
+offset_left = 320.0
+offset_top = 68.0
+offset_right = 832.0
+offset_bottom = 580.0

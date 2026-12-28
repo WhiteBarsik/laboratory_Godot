@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bkfx2d4epjfxb"]
+
+[ext_resource type="Shader" uid="uid://7fjari681apj" path="res://vortex_3d_noise.gdshader" id="1_vortex"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3d"]
+noise_type = 3
+seed = 29
+frequency = 0.06
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_noise"]
+noise = SubResource("FastNoiseLite_3d")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vortex"]
+shader = ExtResource("1_vortex")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/speed = 1.4499999675896
+shader_parameter/phase = 0.0
+shader_parameter/size = 1.155
+shader_parameter/inner_color = Color(0, 0, 1, 0)
+shader_parameter/mid_color = Color(1, 0, 0, 1)
+shader_parameter/outer_color = Color(0, 1, 0, 1)
+shader_parameter/background_color = Color(0, 0, 0, 0)
+shader_parameter/ring_shift = 0.0
+shader_parameter/ring_sharpness = 1.0
+shader_parameter/FALLOFF = 2.0
+shader_parameter/edge_fade = 0.25
+shader_parameter/custom_resolution = Vector2(512, 512)
+shader_parameter/noise_tex = SubResource("NoiseTexture3D_noise")
+shader_parameter/noise_gain = 1.76999996043696
+
+[node name="Vortex3DNoiseTest" type="Node2D" unique_id=1402694889]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1516477555]
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0.015, 0.02, 0.035, 1)
+
+[node name="Vortex" type="ColorRect" parent="." unique_id=587577066]
+material = SubResource("ShaderMaterial_vortex")
+offset_left = 320.0
+offset_top = 68.0
+offset_right = 832.0
+offset_bottom = 580.0
